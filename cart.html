@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cart</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f6fa;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .topbar {
+      background: #007bff;
+      color: white;
+      text-align: left;
+      padding: 15px 30px;
+      font-size: 16px;
+    }
+
+    .topbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    div {
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 15px;
+      margin: 15px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    img {
+      width: 100px;
+      height: 100px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    button {
+      padding: 5px 10px;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="product.html">⬅ Back to Products</a>
+  </div>
+
+  <script>
+    var cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function displayProducts() {
+      document.body.innerHTML += ""; // Topbar ko preserve karein
+      cart.forEach((el, i) => {
+        var div = document.createElement("div");
+
+        var image = document.createElement("img");
+        image.src = el.img;
+
+        var name = document.createElement("h3");
+        name.textContent = el.name;
+
+        var price = document.createElement("p");
+        price.textContent = "₹" + (el.price * el.quantity);
+
+        var qty = document.createElement("p");
+        qty.textContent = "Qty: " + el.quantity;
+
+        var incbtn = document.createElement("button");
+        incbtn.textContent = "+";
+        incbtn.onclick = function () {
+          el.quantity++;
+          updateCart();
+          location.reload();
+        };
+
+        var decbtn = document.createElement("button");
+        decbtn.textContent = "-";
+        decbtn.onclick = function () {
+          if (el.quantity > 1) {
+            el.quantity--;
+            updateCart();
+            location.reload();
+          }
+        };
+
+        var delbtn = document.createElement("button");
+        delbtn.textContent = "Delete";
+        delbtn.onclick = function () {
+          cart.splice(i, 1);
+          updateCart();
+          location.reload();
+        };
+
+        div.append(image, name, price, qty, incbtn, decbtn, delbtn);
+        document.body.append(div);
+      });
+    }
+
+    function updateCart() {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    displayProducts();
+  </script>
+</body>
+</html>
